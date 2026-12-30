@@ -1,0 +1,45 @@
+.au{max-width:var(--wp--style--global--content-size,64rem);margin:clamp(24px,4vw,48px) auto}
+.au .au-back{display:inline-flex;align-items:center;min-height:42px;color:var(--htt-muted);font-size:.92rem}
+.au .hc-section{scroll-margin-top:55px;padding-block:clamp(32px,5vw,60px)}
+.au .au-profile{padding-top:24px}
+.au-intro{display:grid;grid-template-columns:minmax(0,1fr);gap:32px;align-items:start}
+.au-portrait{position:relative;display:grid;place-items:center;aspect-ratio:1;overflow:hidden;background:var(--htt-a-chip-bg);color:var(--htt-a-chip-fg);border-radius:16px;font-size:clamp(4rem,8vw,6rem);font-weight:700;text-transform:uppercase}
+.au-portrait img{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top}
+.au-label,.au-intro dt{font-size:.78rem;color:var(--htt-muted);letter-spacing:.08em;text-transform:uppercase}
+.au .au-intro h1,.au>h1{font-size:clamp(1.94rem,3.5vw,2.75rem);line-height:1.16;letter-spacing:-.035em;margin:12px 0;text-wrap:balance}
+.au-intro dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;border-block:1px solid var(--htt-rule);margin:24px 0;padding:18px 0}
+.au-intro dd{margin:6px 0 0;font-weight:600;font-size:1rem}
+.au-bio{color:var(--htt-ink-2);font-size:1rem;line-height:1.75;max-width:42rem}
+.au-bio>*+*{margin-top:1em}
+.au .au-bio a,.au .au-back:hover{color:var(--htt-b-text);text-decoration:underline;text-underline-offset:4px}
+.au .au-filters{padding-block:24px}
+.au-filters header{margin-bottom:16px}
+.au-filters header h2{font-size:1.1rem}
+.au .au-filters .hc-filters{margin-bottom:0}
+.au .au-chip{display:inline-flex;align-items:center;min-height:40px;box-sizing:border-box;background:var(--htt-bg-sunk);border:1px solid var(--htt-rule);border-radius:24px;font-size:.9rem;padding:8px 17px}
+.au .au-chip:hover{border-color:var(--htt-b-text)}
+.au .au-chip[aria-current]{background:var(--htt-abooks);color:white}
+.au .au-more{display:flex;width:fit-content;margin:26px auto 0}
+.au-books .hc-cover{aspect-ratio:2/3}
+.au-books .hc-cover img{min-height:0}
+.au-posts p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;line-height:1.55}
+.au .au-others .hc-grid{gap:14px}
+.au-others .au-list{grid-template-columns:1fr}
+.au-others .hc-grid a{display:flex;align-items:center;gap:14px;border:1px solid var(--htt-rule);padding:14px 16px;border-radius:16px;background:var(--htt-bg-sunk)}
+.au-others .hc-grid a:hover{border-color:var(--htt-b-text)}
+.au-others .au-portrait{width:48px;flex-shrink:0;border-radius:50%;font-size:1.2rem}
+.au-others small{display:block;margin-top:3px}
+@media(min-width:1024px){
+ .au-split{grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:48px}
+}
+@media(min-width:640px) and (max-width:1023px){
+ .au .hc-section:not(.au-comments){--cols:2!important}
+}
+@media(max-width:639px){
+ .au-intro dl{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .au-intro dl>div:nth-child(3){grid-column:1/-1}
+ .au-posts small span{display:none}
+ .au .hc-section header{align-items:flex-start;flex-direction:column}
+ .au .hc-grid{gap:16px}
+ .au .au-others .hc-grid a{padding:10px;gap:9px}
+}

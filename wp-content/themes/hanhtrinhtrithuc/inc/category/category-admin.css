@@ -1,0 +1,9 @@
+#htt-builder{max-width:760px}
+#htt-builder details{border:1px solid #c3c4c7;background:white;margin:10px 0;padding:12px}
+#htt-builder summary{cursor:pointer}
+#htt-builder .handle{cursor:move;font-size:22px;vertical-align:middle}
+#htt-builder summary label,#htt-builder button{margin:0 8px}
+#htt-builder .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:14px;padding:18px 0}
+#htt-builder .fields :is(input:not([type=checkbox]),select){width:100%;display:block}
+#htt-builder input[type=checkbox]{float:left;margin:2px 6px 0 0}
+#htt-builder summary input[type=checkbox]{float:none}

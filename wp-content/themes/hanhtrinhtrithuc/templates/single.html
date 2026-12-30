@@ -1,50 +1,10 @@
 <!-- wp:template-part {"slug":"header","tagName":"header"} /-->
 
-<!-- wp:group {"tagName":"main","style":{"spacing":{"margin":{"top":"var:preset|spacing|40"}}},"layout":{"type":"constrained"}} -->
-<main class="wp-block-group" style="margin-top:var(--wp--preset--spacing--40)">
+<!-- wp:group {"tagName":"main","className":"ha-shell","layout":{"type":"default"}} -->
+<main class="wp-block-group ha-shell">
+    <!-- wp:htt/article /-->
 
-	<!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|20"}},"layout":{"type":"constrained"}} -->
-	<div class="wp-block-group">
-
-		<!-- wp:post-terms {"term":"category","separator":"  ","fontSize":"small"} /-->
-
-		<!-- wp:post-title {"level":1,"fontSize":"xx-large"} /-->
-
-		<!-- wp:post-date {"fontSize":"small"} /-->
-
-		<!-- wp:post-featured-image {"aspectRatio":"16/9","style":{"spacing":{"margin":{"top":"var:preset|spacing|30"}}}} /-->
-
-		<!-- wp:shortcode -->
-		[htt_youtube]
-		<!-- /wp:shortcode -->
-
-		<!-- wp:post-content {"layout":{"type":"constrained"},"style":{"spacing":{"margin":{"top":"var:preset|spacing|30"}}}} /-->
-
-		<!-- wp:post-terms {"term":"post_tag","separator":"  ","prefix":"","className":"htt-tags","fontSize":"small","style":{"spacing":{"margin":{"top":"var:preset|spacing|30"}}}} /-->
-
-		<!-- wp:shortcode -->
-		[htt_share]
-		<!-- /wp:shortcode -->
-
-		<!-- wp:shortcode -->
-		[htt_print]
-		<!-- /wp:shortcode -->
-
-	</div>
-	<!-- /wp:group -->
-
-	<!-- wp:separator {"className":"is-style-wide","style":{"spacing":{"margin":{"top":"var:preset|spacing|50","bottom":"var:preset|spacing|40"}}},"backgroundColor":"rule"} -->
-	<hr class="wp-block-separator has-text-color has-rule-color has-alpha-channel-opacity has-rule-background-color has-background is-style-wide" style="margin-top:var(--wp--preset--spacing--50);margin-bottom:var(--wp--preset--spacing--40)"/>
-	<!-- /wp:separator -->
-
-	<!-- wp:group {"className":"htt-post-nav","style":{"spacing":{"blockGap":"var:preset|spacing|20","margin":{"bottom":"var:preset|spacing|50"}}},"layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between"}} -->
-	<div class="wp-block-group htt-post-nav" style="margin-bottom:var(--wp--preset--spacing--50)">
-		<!-- wp:post-navigation-link {"type":"previous","label":"Bài trước","showTitle":true,"arrow":"arrow","fontSize":"small"} /-->
-		<!-- wp:post-navigation-link {"label":"Bài sau","showTitle":true,"arrow":"arrow","fontSize":"small"} /-->
-	</div>
-	<!-- /wp:group -->
-
-	<!-- wp:comments {"className":"htt-comments"} -->
+    <!-- wp:comments {"className":"htt-comments"} -->
 	<div class="wp-block-comments htt-comments">
 		<!-- wp:comments-title {"level":2,"fontSize":"large","singularText":"Một bình luận","multipleText":"%s bình luận"} /-->
 
@@ -80,29 +40,7 @@
 	</div>
 	<!-- /wp:comments -->
 
-
-	<!-- wp:separator {"className":"is-style-wide","style":{"spacing":{"margin":{"top":"var:preset|spacing|50","bottom":"var:preset|spacing|40"}}},"backgroundColor":"rule"} -->
-	<hr class="wp-block-separator has-text-color has-rule-color has-alpha-channel-opacity has-rule-background-color has-background is-style-wide" style="margin-top:var(--wp--preset--spacing--50);margin-bottom:var(--wp--preset--spacing--40)"/>
-	<!-- /wp:separator -->
-	<!-- wp:group {"style":{"spacing":{"blockGap":"var:preset|spacing|20"}},"layout":{"type":"constrained"}} -->
-	<div class="wp-block-group">
-		<!-- wp:heading {"level":2,"fontSize":"large"} -->
-		<h2 class="wp-block-heading has-large-font-size">Nội dung khác</h2>
-		<!-- /wp:heading -->
-
-		<!-- wp:query {"queryId":10,"query":{"perPage":2,"pages":0,"offset":0,"postType":"post","order":"desc","orderBy":"date","exclude":[],"sticky":"exclude","inherit":false},"namespace":"htt/more-posts","layout":{"type":"default"}} -->
-		<div class="wp-block-query">
-			<!-- wp:post-template {"layout":{"type":"grid","columnCount":2,"minimumColumnWidth":"17rem"}} -->
-				<!-- wp:post-featured-image {"isLink":true,"aspectRatio":"16/9"} /-->
-				<!-- wp:post-terms {"term":"category","separator":"  ","fontSize":"small"} /-->
-				<!-- wp:post-title {"isLink":true,"level":3,"fontSize":"medium"} /-->
-				<!-- wp:post-date {"fontSize":"small"} /-->
-			<!-- /wp:post-template -->
-		</div>
-		<!-- /wp:query -->
-	</div>
-	<!-- /wp:group -->
-
+    <!-- wp:htt/article-related /-->
 </main>
 <!-- /wp:group -->
 

@@ -13,6 +13,9 @@ if ( ! defined( 'ABSPATH' ) ) {
 // "In theo yêu cầu". Để riêng vì phần chuyển khối Gutenberg sang chuỗi
 // nội dung sách khá dài và không liên quan gì đến phần còn lại ở đây.
 require_once get_stylesheet_directory() . '/inc/book3d.php';
+require_once get_stylesheet_directory() . '/inc/category/init.php';
+require_once get_stylesheet_directory() . '/inc/post/init.php';
+require_once get_stylesheet_directory() . '/inc/author/init.php';
 
 if ( is_admin() ) {
 	require_once get_stylesheet_directory() . '/inc/book3d-admin.php';
@@ -2294,14 +2297,26 @@ function htt_quotes_slider( $atts = array() ) {
 		array(
 			'interval' => 3000,
 			'limit'    => 12,
+			'category_id' => 0,
+			'author_id'   => 0,
 		),
 		$atts,
 		'htt_quotes'
 	);
 
+	$selection = $atts['category_id']
+		? array( array( 'key' => 'htt_quote_category', 'value' => absint( $atts['category_id'] ) ) )
+		: array( array( 'key' => 'htt_hide_home', 'compare' => 'NOT EXISTS' ) );
+	if ( $atts['author_id'] ) {
+		$selection = array(
+			array( 'key' => 'htt_quote_author', 'value' => absint( $atts['author_id'] ) ),
+			array( 'key' => 'htt_quote_profile', 'value' => '1' ),
+		);
+	}
 	$quotes = get_posts(
 		array(
 			'post_type'      => 'htt_quote',
+			'meta_query'     => $selection,
 			'post_status'    => 'publish',
 			'posts_per_page' => (int) $atts['limit'],
 			'orderby'        => array(
@@ -2349,6 +2364,12 @@ function htt_quotes_slider( $atts = array() ) {
 					<?php endif; ?>
 
 					<figcaption class="htt-quotes__name"><?php echo esc_html( $quote->post_title ); ?></figcaption>
+					<?php
+					$source = (int) get_post_meta( $quote->ID, 'htt_quote_book', true );
+					if ( $atts['author_id'] && $source && 'htt_book' === get_post_type( $source ) && 'publish' === get_post_status( $source ) && ! post_password_required( $source ) ) :
+						?>
+						<a href="<?php echo esc_url( get_permalink( $source ) ); ?>"><?php echo esc_html( get_the_title( $source ) ); ?></a>
+					<?php endif; ?>
 				</figure>
 			<?php endforeach; ?>
 		</div>
