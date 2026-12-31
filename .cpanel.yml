@@ -4,7 +4,7 @@
 # Khi bam "Pull or Deploy" trong cPanel, cPanel keo code moi nhat ve roi
 # chay cac lenh duoi day.
 #
-# Chi chep THEME CON sang public_html. Khong dong toi:
+# Chep theme con va MU-plugin thu vien sach sang public_html. Khong dong toi:
 #   - wp-config.php         (cau hinh database rieng cua hosting)
 #   - wp-content/uploads/   (anh nguoi dung tai len)
 #   - wp-admin, wp-includes (core WordPress)
@@ -15,6 +15,11 @@
 
 deployment:
   tasks:
+    - export MUPATH=/home/hanhpzob/public_html/wp-content/mu-plugins
+    - /bin/mkdir -p $MUPATH/htt-library
+    - /bin/cp -R wp-content/mu-plugins/htt-library/. $MUPATH/htt-library/
+    - /bin/cp wp-content/mu-plugins/htt-author-avatar.js $MUPATH/
+    - /bin/cp wp-content/mu-plugins/htt-library.php $MUPATH/
     - export DEPLOYPATH=/home/hanhpzob/public_html/wp-content/themes/hanhtrinhtrithuc
     - /bin/mkdir -p $DEPLOYPATH
     - /bin/cp -R wp-content/themes/hanhtrinhtrithuc/. $DEPLOYPATH/
