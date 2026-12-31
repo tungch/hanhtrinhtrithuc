@@ -1648,3 +1648,12 @@ button.htt-print__order {
 @media (max-width: 30rem) {
 	.htt-order-item__thumb.htt-order-item__thumb { height: 3.5rem; }
 }
+
+/* Chỉ ẩn mô tả ngắn trong danh sách bài viết trên điện thoại. */
+@media (max-width: 680px) {
+	:is(.hc-posts, .hc-tags) .hc-grid article > p,
+	.hc-posts .hc-grid article > a > p,
+	.wp-block-post-template .wp-block-post-excerpt {
+		display: none;
+	}
+}
