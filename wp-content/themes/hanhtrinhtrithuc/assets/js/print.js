@@ -104,7 +104,7 @@
 					);
 				}
 			}
-		} );
+		}, {signal:window.httView?.signal} );
 	}
 
 	// Gap sach lai de lan mo popup sau bat dau tu bia, khong phai tu
@@ -183,7 +183,8 @@
 
 		shut();
 		toggle.focus();
-	} );
+	}, {signal:window.httView?.signal} );
+	window.httView?.signal.addEventListener('abort',()=>{ if (!overlay.hidden) shut(); });
 
 	/* --- Day anh: bam anh nho de doi anh lon --- */
 

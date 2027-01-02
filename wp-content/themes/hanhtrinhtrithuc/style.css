@@ -1649,6 +1649,7 @@ button.htt-print__order {
 	.htt-order-item__thumb.htt-order-item__thumb { height: 3.5rem; }
 }
 
+.hr-recent{display:block;width:fit-content;max-width:100%;padding:8px 16px;box-sizing:border-box;border-radius:22px;background:var(--htt-bg-sunk);color:var(--htt-b-text);text-decoration:none;font-size:.9rem;overflow-wrap:anywhere}
 /* Chỉ ẩn mô tả ngắn trong danh sách bài viết trên điện thoại. */
 @media (max-width: 680px) {
 	:is(.hc-posts, .hc-tags) .hc-grid article > p,

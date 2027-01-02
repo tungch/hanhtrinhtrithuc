@@ -3,6 +3,7 @@ namespace HTT\Article;
 defined('ABSPATH') || exit;
 require_once __DIR__.'/settings.php';
 require_once __DIR__.'/data.php';
+require_once __DIR__.'/audio.php';
 
 add_action('init',function(){
     register_block_type('htt/article',['api_version'=>3,'render_callback'=>__NAMESPACE__.'\article']);

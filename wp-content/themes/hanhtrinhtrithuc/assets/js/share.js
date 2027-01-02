@@ -46,7 +46,7 @@
 		}, 1800 );
 	}
 
-	document.addEventListener( 'DOMContentLoaded', function () {
+	function mountShare() {
 		var buttons = document.querySelectorAll( '.htt-share__copy' );
 
 		Array.prototype.forEach.call( buttons, function ( button ) {
@@ -64,5 +64,7 @@
 				flash( button, fallbackCopy( url ) ? 'Đã sao chép' : 'Không sao chép được' );
 			} );
 		} );
-	} );
+	}
+	if (document.readyState==='loading') document.addEventListener('DOMContentLoaded',mountShare,{once:true});
+	else mountShare();
 }() );

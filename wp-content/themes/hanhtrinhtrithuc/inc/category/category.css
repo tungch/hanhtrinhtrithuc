@@ -1,4 +1,6 @@
 .hc{color:var(--htt-ink);overflow-wrap:anywhere}
+.hc .hr-badge{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:1rem;background:var(--htt-bg-sunk);color:var(--htt-b-text);font-size:.78rem;font-weight:600;font-variant-numeric:tabular-nums;margin:0 8px 4px 0;vertical-align:middle}
+.hc .hr-badge svg{width:15px;height:15px}
 .hc [hidden]{display:none!important}
 .hc-section{padding-block:clamp(32px,6vw,72px);border-bottom:1px solid var(--htt-rule);--gap:clamp(14px,2.6vw,32px)}
 .hc header,.hc-filters,.hc-comments strong,.hc-authors a{display:flex;align-items:center;gap:12px;flex-wrap:wrap}

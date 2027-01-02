@@ -28,6 +28,7 @@ function cards($query,$row,$from=0) {
         if ($from) $url=add_query_arg('htt_from',$from,$url);
         $html.='<article><a href="'.esc_url($url).'">';
         if ($row['image']) $html.=get_the_post_thumbnail($article,'large',['class'=>'hc-photo']);
+        $html.=\HTT\ReviewAudio\badge($article);
         $html.='<small>'.esc_html(implode(' · ',$meta)).'</small><h3>'.esc_html(get_the_title($article)).'</h3></a>';
         if ($row['excerpt']) $html.='<p>'.esc_html(wp_trim_words($article->post_excerpt ?: $text,28)).'</p>';
         $html.='</article>';

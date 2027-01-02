@@ -32,9 +32,12 @@ defined('ABSPATH') || exit;
         <button type="button" data-menu aria-expanded="false" hidden>Thêm ▾</button>
     </div>
     <div class="ha-status" role="status"></div>
+    <?php \HTT\ReviewAudio\player('tools',$article,$ctx); ?>
     <?php if ($image) : ?><figure class="ha-hero ha-<?php echo esc_attr($layout['image']); ?>"><?php echo $image; ?></figure><?php endif; ?>
+    <?php \HTT\ReviewAudio\player('image',$article,$ctx); ?>
     <div class="ha-body" id="ha-reading">
         <div class="ha-main">
+            <?php \HTT\ReviewAudio\player('body',$article,$ctx); ?>
             <?php if ($layout['media'] && !$media) echo htt_youtube_button(); ?>
             <div class="ha-full wp-block-post-content is-layout-flow">
                 <?php

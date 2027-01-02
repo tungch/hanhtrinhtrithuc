@@ -31,13 +31,14 @@
         else tools.append(menu);
     }
     menu.onclick = () => menu.setAttribute('aria-expanded',String(extra.classList.toggle('is-open')));
-    document.addEventListener('click',e=>{ if (!menu.contains(e.target)) closeMenu(); });
+    const signal=window.httView?.signal;
+    document.addEventListener('click',e=>{ if (!menu.contains(e.target)) closeMenu(); },{signal});
     tools.addEventListener('keydown',e=>{
         if (e.key==='Escape') { closeMenu(); menu.focus(); }
     });
-    small.addEventListener('change',adjustMenu);
+    small.addEventListener('change',adjustMenu,{signal});
     function measure() { page.style.setProperty('--ha-window',document.documentElement.clientWidth+'px'); }
-    window.addEventListener('resize',measure);
+    window.addEventListener('resize',measure,{signal});
     measure();
 
     const headings = [...full.querySelectorAll('h2,h3')].filter(h=>h.textContent.trim());
@@ -51,7 +52,7 @@
             toc.open = !stacked;
             side.hidden = !side.querySelector('section,details');
         }
-        narrow.addEventListener('change',place);
+        narrow.addEventListener('change',place,{signal});
         place();
         toc.hidden = false;
         const entries = headings.map((h,index)=>{
@@ -76,7 +77,7 @@
             entries[index].setAttribute('aria-current','location');
             active=index;
         }
-        document.addEventListener('scroll',mark,{passive:true});
+        document.addEventListener('scroll',mark,{passive:true,signal});
         mark();
     }
     if (!side.querySelector('section,details:not([hidden])')) side.hidden=true;

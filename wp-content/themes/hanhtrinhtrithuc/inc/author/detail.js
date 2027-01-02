@@ -32,11 +32,13 @@
                     a.href=url.href;
                 }
             }
-            history.replaceState(null,'',link.href);
+            if (!page.isConnected) return;
+            history.replaceState(history.state,'',link.href);
+            window.dispatchEvent(new Event('htt-view-url'));
             const item=updated.querySelector('.hc-grid').children[count];
             (item?.matches('a')?item:item?.querySelector('a'))?.focus({preventScroll:true});
         } catch {
-            location.assign(link.href);
+            if (page.isConnected) location.assign(link.href);
         } finally {
             page.removeAttribute('aria-busy');
         }

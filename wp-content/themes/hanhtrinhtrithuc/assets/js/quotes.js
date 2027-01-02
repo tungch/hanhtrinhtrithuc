@@ -81,7 +81,7 @@
 			} else {
 				start();
 			}
-		} );
+		}, {signal:window.httView?.signal} );
 
 		reduce.addEventListener( 'change', function () {
 			if ( reduce.matches ) {
@@ -89,14 +89,17 @@
 			} else {
 				start();
 			}
-		} );
+		}, {signal:window.httView?.signal} );
+		window.httView?.signal.addEventListener('abort',stop);
 
 		root.classList.add( 'is-ready' );
 		start();
 	}
 
-	document.addEventListener( 'DOMContentLoaded', function () {
+	function mountQuotes() {
 		var sliders = document.querySelectorAll( '[data-htt-quotes]' );
 		Array.prototype.forEach.call( sliders, initSlider );
-	} );
+	}
+	if (document.readyState==='loading') document.addEventListener('DOMContentLoaded',mountQuotes,{once:true});
+	else mountQuotes();
 }() );

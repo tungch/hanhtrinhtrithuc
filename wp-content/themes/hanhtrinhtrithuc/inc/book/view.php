@@ -29,6 +29,7 @@ defined('ABSPATH') || exit;
     </div>
 </section>
 <?php if ($settings['reviews'] && $items) : ?>
+    <?php \HTT\ReviewAudio\book_list($id,$items,$origin); ?>
     <section id="htt-episodes" class="hc-section hc-posts hb-episodes" style="--cols:<?php echo (int)$settings['reviews_cols']; ?>;--mobile:<?php echo (int)$settings['reviews_mobile']; ?>">
         <header><h2><?php echo esc_html($settings['reviews_title']); ?></h2><span>Các bài viết về <?php echo esc_html($title); ?></span></header>
         <div class="hc-grid">
@@ -45,6 +46,7 @@ defined('ABSPATH') || exit;
             <article>
                 <a href="<?php echo esc_url(episode_url($article,$id,$origin)); ?>">
                     <?php echo get_the_post_thumbnail($article,'large',['class'=>'hc-photo']); ?>
+                    <?php echo \HTT\ReviewAudio\badge($article); ?>
                     <small><?php echo esc_html($label); ?> · <time datetime="<?php echo esc_attr(get_the_date('Y-m-d',$article)); ?>"><?php echo esc_html(get_the_date('d/m/Y',$article)); ?></time><span> · <?php echo (int)$minutes; ?> phút đọc</span></small>
                     <h3><?php echo esc_html($item['title'] ?: get_the_title($article)); ?></h3>
                     <p><?php echo esc_html(wp_trim_words($article->post_excerpt ?: $text,40)); ?></p>

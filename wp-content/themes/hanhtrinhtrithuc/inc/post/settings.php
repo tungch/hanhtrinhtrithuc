@@ -88,6 +88,7 @@ add_action('admin_menu',function(){
         echo '<div class="wrap"><h1>Bố cục trang bài viết</h1><form action="options.php" method="post">';
         settings_fields('htt_article');
         controls(settings());
+        \HTT\ReviewAudio\controls();
         submit_button();
         echo '</form></div>';
     });
@@ -97,6 +98,9 @@ add_action('admin_enqueue_scripts',function($hook){
     if ($hook!=='posts_page_htt-article' && !($hook==='term.php' && $screen->taxonomy==='category')
         && !(in_array($hook,['post.php','post-new.php'],true) && $screen->post_type==='post')) return;
     wp_enqueue_media();
+    if (in_array($hook,['post.php','post-new.php'],true)) {
+        wp_enqueue_script('htt-audio-admin',get_stylesheet_directory_uri().'/inc/post/audio-admin.js',['media-editor'],filemtime(__DIR__.'/audio-admin.js'),true);
+    }
     wp_enqueue_script('htt-article-admin',get_stylesheet_directory_uri().'/inc/post/admin.js',['jquery-ui-sortable','media-editor'],filemtime(__DIR__.'/admin.js'),true);
 });
 

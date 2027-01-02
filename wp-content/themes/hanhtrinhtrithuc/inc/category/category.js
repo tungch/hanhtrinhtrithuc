@@ -88,7 +88,8 @@ document.querySelectorAll('.hc').forEach(root => {
    const observer=new ResizeObserver(resize);
    observer.observe(track);
    observer.observe(group);
-   reduced.addEventListener('change',resize);
+   reduced.addEventListener('change',resize,{signal:window.httView?.signal});
+   window.httView?.signal.addEventListener('abort',()=>observer.disconnect());
    resize();
  });
 });

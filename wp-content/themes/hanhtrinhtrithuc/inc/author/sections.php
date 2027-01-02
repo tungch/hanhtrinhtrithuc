@@ -127,6 +127,7 @@ function articles($s,$row) {
         $url=add_query_arg(['htt_author'=>$s['id']]+$s['args'],get_permalink($article));
         $excerpt=$article->post_excerpt ?: wp_strip_all_tags(strip_shortcodes($article->post_content));
         $html.='<article><a href="'.esc_url($url).'">'.get_the_post_thumbnail($article,'large',['class'=>'hc-photo']);
+        $html.=\HTT\ReviewAudio\badge($article);
         $html.='<small>'.esc_html($label).' · '.esc_html(get_the_date('d/m/Y',$article)).'<span> · '.esc_html(\HTT\Article\reading_time($article->post_content)).'</span></small>';
         $html.='<h3>'.esc_html($title).'</h3><p>'.esc_html(wp_trim_words($excerpt,45)).'</p></a></article>';
     }

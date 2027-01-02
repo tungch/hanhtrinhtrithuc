@@ -53,7 +53,7 @@
                 message.textContent = books[id] ? 'Đã lưu sách trên trình duyệt này.' : 'Đã bỏ lưu sách.';
             } catch { message.textContent = 'Trình duyệt chưa cho phép lưu sách.'; }
         });
-        window.addEventListener('storage', event => { if (event.key === key) sync(); });
+        window.addEventListener('storage', event => { if (event.key === key) sync(); }, {signal:window.httView?.signal});
     }
 
     const share = page.querySelector('[data-url]');
